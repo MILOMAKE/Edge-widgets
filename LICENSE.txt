@@ -1,0 +1,34 @@
+﻿Copyright (c) 2026 MILOMAKE. All rights reserved.
+
+This notice covers Edge for Discord, Edge for Steam, Edge Companion, their code, interface design, texts, guides and images made by MILOMAKE ("the Work").
+
+Any use of the Work without permission from MILOMAKE is prohibited. No right is granted other than the one below.
+
+Only exception: a person who obtains the official version from Elgato Marketplace or from MILOMAKE's official page may install it and use it unmodified, on their own devices, for private and non-commercial purposes. This permission is personal and cannot be transferred. It ends automatically if this notice is not respected.
+
+Without prior written permission from MILOMAKE, you may not:
+- copy, republish, sell or redistribute the Work, in whole or in part;
+- modify it or create a product derived from it;
+- remove or change the author's name or this notice;
+- use the Work to train, fine-tune or evaluate an artificial intelligence system, or include it in a dataset made for that purpose;
+- give the Work to an artificial intelligence system in order to copy, rewrite or imitate it.
+
+Text and data mining rights are expressly reserved, including under Article 4(3) of Directive (EU) 2019/790.
+
+Rights granted by law or by the terms of the hosting platform are not affected. Names, logos and game artwork of third parties belong to their respective owners and are not covered by this notice.
+
+The Work is provided "as is", without warranty of any kind.
+
+----------------------------------------------------------------------
+
+Copyright (c) 2026 MILOMAKE. Tous droits réservés.
+
+Toute utilisation sans l'autorisation de MILOMAKE est interdite. Aucun droit n'est accordé en dehors de celui qui suit.
+
+Seule exception : la personne qui obtient la version officielle sur Elgato Marketplace ou sur la page officielle de MILOMAKE peut l'installer et l'utiliser sans la modifier, sur ses propres appareils, à titre privé et non commercial. Cette autorisation est personnelle et ne peut pas être cédée. Elle prend fin automatiquement si ces règles ne sont pas respectées.
+
+Sans accord écrit de MILOMAKE, il est interdit de copier, republier, vendre, redistribuer ou modifier ces widgets et leur compagnon, d'en retirer le nom de l'auteur, de s'en servir pour entraîner ou évaluer une intelligence artificielle, ou de les donner à une intelligence artificielle pour les copier, les réécrire ou les imiter.
+
+Les droits de fouille de textes et de données sont expressément réservés (article 4, paragraphe 3, de la directive (UE) 2019/790).
+
+Les droits accordés par la loi ou par les conditions de la plateforme d'hébergement ne changent pas. Les noms, logos et images de jeux de tiers appartiennent à leurs propriétaires.

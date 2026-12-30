@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noai, noimageai" />
+<meta name="tdm-reservation" content="1" />
+<meta name="copyright" content="Copyright (c) 2026 MILOMAKE. All rights reserved." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Edge for Steam</title>
+<style>
+:root { --bg: #f5f7f9; --card: #fff; --text: #1b2530; --soft: #566473; --line: #dbe2e9; --accent: #0f6cbd; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10161d; --card: #18212b; --text: #e6ecf2; --soft: #9fb0c0; --line: #2a3643; --accent: #62b0f5; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.warn { padding: 14px 18px; border: 1px solid #b7791f; border-radius: 10px; }
+nav button { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
+nav button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 23px; margin: 44px 0 10px; }
+h3 { font-size: 17px; margin: 22px 0 2px; }
+p { margin: 0 0 12px; }
+.intro { color: var(--soft); font-size: 19px; }
+li { margin-bottom: 8px; }
+img { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+a { color: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+<main><nav id="nav"></nav><div id="doc"></div></main>
+<script>
+// Chaque section : [titre, type, contenu]. ol = etapes, ul = liste, qa = questions, img = image.
+var T = {
+fr: { name: "Français", title: "Guide d'installation", intro: "Deux éléments à installer : le compagnon, puis le widget.", s: [
+	["Avant de commencer","ul",["Un écran Corsair Xeneon Edge.","Windows 10 ou 11.","iCUE 5.54 ou plus récent.","Steam installé, avec un compte connecté au moins une fois."]],
+	["1. Installer le compagnon","ol",["Télécharge EdgeCompanion.exe depuis le lien de la page du widget.","Ouvre le fichier. Si Windows affiche « Windows a protégé votre ordinateur », c'est que le programme n'a pas de signature payante. Vérifie que le fichier vient bien du lien officiel, puis choisis « Informations complémentaires » et « Exécuter quand même ».","Choisis ta langue, puis clique sur Installer.","Attends le message « C'est prêt ». Le compagnon est invisible : aucune fenêtre ne reste ouverte."]],
+	["","img","images/installer-fr.png"],
+	["2. Installer le widget","ol",["Double-clique sur le fichier .icuewidget. Tu peux aussi cliquer sur le bouton « + » du panneau Widgets dans iCUE et choisir le fichier.","iCUE vérifie le fichier et te demande de confirmer que tu fais confiance à sa source.","Le widget apparaît en haut de la liste des widgets. Place-le sur ton Xeneon Edge."]],
+	["3. Première utilisation","ol",["Tes jeux s'affichent tout seuls. Il n'y a aucun compte ni mot de passe à saisir.","Les noms des jeux désinstallés arrivent peu à peu. Avec une grande bibliothèque, cela peut prendre plusieurs minutes la première fois.","Touche une jaquette pour lancer, installer, arrêter ou masquer un jeu, ou l'ajouter aux favoris.","La langue, l'affichage au démarrage et les couleurs se changent dans les réglages du widget, dans iCUE."]],
+	["","img","images/apercu.png"],
+	["Mettre à jour","ul",["Compagnon : télécharge la nouvelle version et ouvre-la. Tes réglages et ta langue sont conservés.","Widget : importe le nouveau fichier dans iCUE. Si deux versions apparaissent, supprime l'ancienne.","Le widget t'avertit quand l'un des deux est trop ancien."]],
+	["Désinstaller","ul",["Widget : dans iCUE, clic droit sur le widget, puis « Supprimer le widget ».","Compagnon : Paramètres de Windows, Applications installées, Edge Companion, Désinstaller. Une case permet d'effacer aussi tes réglages."]],
+	["En cas de problème","qa",[["« Compagnon introuvable »","Ouvre à nouveau EdgeCompanion.exe et relance l'installation. Si le message reste, vérifie que ton antivirus n'a pas bloqué le fichier."],["« Steam introuvable »","Installe Steam et connecte-toi une fois, puis attends quelques secondes."],["Il manque des jeux","Le widget montre les jeux installés, déjà lancés ou rangés dans une collection. Un jeu acheté mais jamais lancé n'apparaît pas."],["Une jaquette manque","Ouvre la bibliothèque dans Steam pour qu'il télécharge l'image."]]],
+	["Questions fréquentes","qa",[["Mes données sont-elles envoyées quelque part ?","Rien n'est envoyé à l'auteur. Le compagnon lit les fichiers de Steam sur ton PC. Il demande à Steam le nom des jeux désinstallés, et le widget télécharge chez Steam les images manquantes."],["Pourquoi un compagnon ?","Un widget iCUE ne peut ni lire les fichiers du PC ni lancer un jeu."],["Faut-il le lancer à chaque démarrage ?","Non, il démarre avec Windows."]]]],
+	foot: "Projet indépendant, sans lien avec Valve, Corsair ou Elgato. Steam est une marque de Valve Corporation. Les images des jeux appartiennent à leurs éditeurs. Les temps de jeu affichés sont fictifs." },
+en: { name: "English", title: "Installation guide", intro: "Two things to install: the companion, then the widget.", s: [
+	["Before you start","ul",["A Corsair Xeneon Edge display.","Windows 10 or 11.","iCUE 5.54 or later.","Steam installed, with an account signed in at least once."]],
+	["1. Install the companion","ol",["Download EdgeCompanion.exe from the link on the widget's page.","Open the file. If Windows shows \"Windows protected your PC\", it is because the program has no paid signature. Make sure the file came from the official link, then choose \"More info\" and \"Run anyway\".","Choose your language, then click Install.","Wait for the \"All set\" message. The companion stays out of sight: no window remains open."]],
+	["","img","images/installer-en.png"],
+	["2. Install the widget","ol",["Double-click the .icuewidget file. You can also click the \"+\" button in the Widgets panel in iCUE and choose the file.","iCUE checks the file and asks you to confirm that you trust its source.","The widget appears at the top of the widget list. Place it on your Xeneon Edge."]],
+	["3. First use","ol",["Your games appear on their own. There is no account or password to enter.","The names of uninstalled games arrive gradually. With a large library, this can take several minutes the first time.","Tap a cover to launch, install, stop or hide a game, or to add it to your favorites.","Language, startup view and colors can be changed in the widget settings in iCUE."]],
+	["","img","images/apercu.png"],
+	["Updating","ul",["Companion: download the new version and open it. Your settings and language are kept.","Widget: import the new file in iCUE. If two versions appear, delete the old one.","The widget tells you when either one is too old."]],
+	["Uninstalling","ul",["Widget: in iCUE, right-click the widget, then \"Delete Widget\".","Companion: Windows Settings, Installed apps, Edge Companion, Uninstall. A checkbox lets you delete your settings too."]],
+	["Troubleshooting","qa",[["\"Companion not found\"","Open EdgeCompanion.exe again and repeat the installation. If the message stays, check that your antivirus has not blocked the file."],["\"Steam not found\"","Install Steam, sign in once, then wait a few seconds."],["Some games are missing","The widget shows games that are installed, have been played or are in a collection. A game you bought but never launched does not appear."],["A cover is missing","Open your library in Steam so that it downloads the image."]]],
+	["FAQ","qa",[["Is my data sent anywhere?","Nothing is sent to the author. The companion reads Steam's files on your PC. It asks Steam for the names of uninstalled games, and the widget downloads missing images from Steam."],["Why is a companion needed?","An iCUE widget cannot read files on the PC or launch a game."],["Do I have to start it every time?","No, it starts with Windows."]]]],
+	foot: "Independent project, not affiliated with Valve, Corsair or Elgato. Steam is a trademark of Valve Corporation. Game artwork belongs to its respective owners. Playtime figures shown are fictional." },
+es: { name: "Español", title: "Guía de instalación", intro: "Hay que instalar dos cosas: el programa complementario y, después, el widget.", s: [
+	["Antes de empezar","ul",["Una pantalla Corsair Xeneon Edge.","Windows 10 u 11.","iCUE 5.54 o posterior.","Steam instalado y con una cuenta que haya iniciado sesión al menos una vez."]],
+	["1. Instalar el programa complementario","ol",["Descarga EdgeCompanion.exe desde el enlace de la página del widget.","Abre el archivo. Si Windows muestra «Windows protegió su PC», es porque el programa no tiene una firma de pago. Comprueba que el archivo procede del enlace oficial y elige «Más información» y «Ejecutar de todas formas».","Elige tu idioma y haz clic en Instalar.","Espera el mensaje «Todo listo». El programa es invisible: no queda ninguna ventana abierta."]],
+	["","img","images/installer-es.png"],
+	["2. Instalar el widget","ol",["Haz doble clic en el archivo .icuewidget. También puedes pulsar el botón «+» del panel de widgets de iCUE y elegir el archivo.","iCUE comprueba el archivo y te pide que confirmes que confías en su origen.","El widget aparece al principio de la lista. Colócalo en tu Xeneon Edge."]],
+	["3. Primer uso","ol",["Tus juegos aparecen solos. No hay que introducir ninguna cuenta ni contraseña.","Los nombres de los juegos desinstalados llegan poco a poco. Con una biblioteca grande, la primera vez puede tardar varios minutos.","Toca una carátula para iniciar, instalar, cerrar u ocultar un juego, o para añadirlo a favoritos.","El idioma, la vista inicial y los colores se cambian en los ajustes del widget, en iCUE."]],
+	["","img","images/apercu.png"],
+	["Actualizar","ul",["Programa complementario: descarga la nueva versión y ábrela. Se conservan tus ajustes y tu idioma.","Widget: importa el nuevo archivo en iCUE. Si aparecen dos versiones, elimina la antigua.","El widget te avisa cuando uno de los dos es demasiado antiguo."]],
+	["Desinstalar","ul",["Widget: en iCUE, haz clic derecho en el widget y elige la opción de eliminarlo.","Programa complementario: Configuración de Windows, Aplicaciones instaladas, Edge Companion, Desinstalar. Una casilla permite borrar también tus ajustes."]],
+	["Solución de problemas","qa",[["«No se encuentra el programa complementario»","Abre de nuevo EdgeCompanion.exe y repite la instalación. Si el mensaje continúa, comprueba que tu antivirus no haya bloqueado el archivo."],["«No se encuentra Steam»","Instala Steam, inicia sesión una vez y espera unos segundos."],["Faltan juegos","El widget muestra los juegos instalados, los que ya has jugado o los que están en una colección. Un juego comprado que nunca has iniciado no aparece."],["Falta una carátula","Abre la biblioteca en Steam para que descargue la imagen."]]],
+	["Preguntas frecuentes","qa",[["¿Se envían mis datos a algún sitio?","No se envía nada al autor. El programa lee los archivos de Steam en tu PC. Pide a Steam los nombres de los juegos desinstalados, y el widget descarga de Steam las imágenes que faltan."],["¿Por qué hace falta otro programa?","Un widget de iCUE no puede leer archivos del PC ni iniciar un juego."],["¿Hay que iniciarlo cada vez?","No, se inicia con Windows."]]]],
+	foot: "Proyecto independiente, sin relación con Valve, Corsair ni Elgato. Steam es una marca de Valve Corporation. Las imágenes de los juegos pertenecen a sus propietarios. Los tiempos de juego mostrados son ficticios." },
+de: { name: "Deutsch", title: "Installationsanleitung", intro: "Zwei Dinge werden installiert: zuerst das Begleitprogramm, dann das Widget.", s: [
+	["Bevor du beginnst","ul",["Ein Corsair Xeneon Edge.","Windows 10 oder 11.","iCUE 5.54 oder neuer.","Steam ist installiert und ein Konto war mindestens einmal angemeldet."]],
+	["1. Begleitprogramm installieren","ol",["Lade EdgeCompanion.exe über den Link auf der Seite des Widgets herunter.","Öffne die Datei. Wenn Windows „Der Computer wurde durch Windows geschützt“ meldet, liegt das daran, dass das Programm keine kostenpflichtige Signatur hat. Prüfe, ob die Datei vom offiziellen Link stammt, und wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.","Wähle deine Sprache und klicke auf Installieren.","Warte auf die Meldung „Fertig“. Das Begleitprogramm ist unsichtbar: Es bleibt kein Fenster geöffnet."]],
+	["","img","images/installer-de.png"],
+	["2. Widget installieren","ol",["Doppelklicke auf die .icuewidget-Datei. Du kannst auch im Widget-Bereich von iCUE auf „+“ klicken und die Datei auswählen.","iCUE prüft die Datei und fragt, ob du der Quelle vertraust.","Das Widget erscheint ganz oben in der Widget-Liste. Platziere es auf deinem Xeneon Edge."]],
+	["3. Erste Schritte","ol",["Deine Spiele erscheinen von selbst. Du musst weder ein Konto noch ein Passwort eingeben.","Die Namen deinstallierter Spiele kommen nach und nach. Bei einer großen Bibliothek kann das beim ersten Mal mehrere Minuten dauern.","Tippe auf ein Cover, um ein Spiel zu starten, zu installieren, zu beenden, auszublenden oder zu den Favoriten hinzuzufügen.","Sprache, Startansicht und Farben änderst du in iCUE in den Einstellungen des Widgets."]],
+	["","img","images/apercu.png"],
+	["Aktualisieren","ul",["Begleitprogramm: Lade die neue Version herunter und öffne sie. Einstellungen und Sprache bleiben erhalten.","Widget: Importiere die neue Datei in iCUE. Falls zwei Versionen erscheinen, lösche die alte.","Das Widget meldet sich, wenn eines von beiden zu alt ist."]],
+	["Deinstallieren","ul",["Widget: Klicke in iCUE mit der rechten Maustaste auf das Widget und lösche es.","Begleitprogramm: Windows-Einstellungen, Installierte Apps, Edge Companion, Deinstallieren. Auf Wunsch werden auch deine Einstellungen gelöscht."]],
+	["Probleme lösen","qa",[["„Begleitprogramm nicht gefunden“","Öffne EdgeCompanion.exe erneut und wiederhole die Installation. Bleibt die Meldung, prüfe, ob dein Virenschutz die Datei blockiert hat."],["„Steam nicht gefunden“","Installiere Steam, melde dich einmal an und warte einige Sekunden."],["Es fehlen Spiele","Das Widget zeigt Spiele, die installiert sind, schon gespielt wurden oder in einer Sammlung liegen. Gekaufte, aber nie gestartete Spiele erscheinen nicht."],["Ein Cover fehlt","Öffne deine Bibliothek in Steam, damit das Bild heruntergeladen wird."]]],
+	["Häufige Fragen","qa",[["Werden meine Daten verschickt?","An den Autor wird nichts gesendet. Das Begleitprogramm liest die Steam-Dateien auf deinem PC. Es fragt bei Steam die Namen deinstallierter Spiele ab, und das Widget lädt fehlende Bilder von Steam."],["Wozu ein Begleitprogramm?","Ein iCUE-Widget kann weder Dateien auf dem PC lesen noch ein Spiel starten."],["Muss ich es jedes Mal starten?","Nein, es startet mit Windows."]]]],
+	foot: "Unabhängiges Projekt ohne Verbindung zu Valve, Corsair oder Elgato. Steam ist eine Marke der Valve Corporation. Die Spielbilder gehören ihren jeweiligen Rechteinhabern. Die gezeigten Spielzeiten sind erfunden." },
+ru: { name: "Русский", title: "Руководство по установке", intro: "Нужно установить два компонента: сначала программу-компаньон, затем виджет.", s: [
+	["Что понадобится","ul",["Экран Corsair Xeneon Edge.","Windows 10 или 11.","iCUE 5.54 или новее.","Установленный Steam, в который вы хотя бы раз входили."]],
+	["1. Установите программу-компаньон","ol",["Скачайте EdgeCompanion.exe по ссылке на странице виджета.","Откройте файл. Если Windows сообщит, что система защитила компьютер, причина в том, что у программы нет платной подписи. Убедитесь, что файл скачан по официальной ссылке, затем выберите «Подробнее» и «Выполнить в любом случае».","Выберите язык и нажмите «Установить».","Дождитесь сообщения «Готово». Программа работает незаметно: открытых окон не остаётся."]],
+	["","img","images/installer-ru.png"],
+	["2. Установите виджет","ol",["Дважды щёлкните файл .icuewidget. Можно также нажать «+» на панели виджетов в iCUE и выбрать файл.","iCUE проверит файл и попросит подтвердить, что вы доверяете источнику.","Виджет появится в начале списка. Разместите его на Xeneon Edge."]],
+	["3. Первый запуск","ol",["Игры появятся сами. Вводить логин или пароль не нужно.","Названия неустановленных игр загружаются постепенно. При большой библиотеке в первый раз это может занять несколько минут.","Коснитесь обложки, чтобы запустить, установить, закрыть или скрыть игру либо добавить её в избранное.","Язык, вид при запуске и цвета меняются в настройках виджета в iCUE."]],
+	["","img","images/apercu.png"],
+	["Обновление","ul",["Программа-компаньон: скачайте новую версию и откройте её. Настройки и язык сохранятся.","Виджет: импортируйте новый файл в iCUE. Если появились две версии, удалите старую.","Виджет сообщит, если что-то из них устарело."]],
+	["Удаление","ul",["Виджет: в iCUE щёлкните виджет правой кнопкой мыши и удалите его.","Программа-компаньон: Параметры Windows, «Установленные приложения», Edge Companion, «Удалить». Можно также стереть настройки, установив флажок."]],
+	["Если что-то не работает","qa",[["«Программа-компаньон не найдена»","Снова откройте EdgeCompanion.exe и повторите установку. Если сообщение осталось, проверьте, не заблокировал ли файл антивирус."],["«Steam не найден»","Установите Steam, один раз войдите в аккаунт и подождите несколько секунд."],["Не хватает игр","Виджет показывает игры, которые установлены, уже запускались или добавлены в коллекцию. Купленная, но ни разу не запущенная игра не отображается."],["Нет обложки","Откройте библиотеку в Steam, чтобы он загрузил изображение."]]],
+	["Частые вопросы","qa",[["Отправляются ли куда-нибудь мои данные?","Автору ничего не отправляется. Программа читает файлы Steam на вашем ПК. Она запрашивает у Steam названия неустановленных игр, а виджет загружает из Steam недостающие изображения."],["Зачем нужна отдельная программа?","Виджет iCUE не может читать файлы на ПК и запускать игры."],["Нужно ли запускать её каждый раз?","Нет, она запускается вместе с Windows."]]]],
+	foot: "Независимый проект, не связанный с Valve, Corsair или Elgato. Steam является товарным знаком Valve Corporation. Изображения игр принадлежат их правообладателям. Показанное время в игре вымышлено." }
+};
+function el(t, x, p) { var e = document.createElement(t); if (x) e.textContent = x; if (p) p.appendChild(e); return e; }
+function show(l) {
+	var d = T[l], box = document.getElementById("doc"), nav = document.getElementById("nav");
+	document.documentElement.lang = l; document.title = "Edge for Steam"; box.innerHTML = ""; nav.innerHTML = "";
+	Object.keys(T).forEach(function (k) { var b = el("button", T[k].name, nav); b.setAttribute("aria-pressed", k === l); b.onclick = function () { location.hash = k; }; });
+	el("h1", "Edge for Steam", box); el("p", d.title + ". " + d.intro, box).className = "intro";
+	d.s.forEach(function (s) {
+		if (s[0]) el("h2", s[0], box);
+		if (s[1] === "img") { var i = el("img", "", box); i.src = s[2]; i.alt = ""; }
+		else if (s[1] === "qa") s[2].forEach(function (q) { el("h3", q[0], box); el("p", q[1], box); });
+		else if (s[1] === "p") el("p", s[2], box);
+		else if (s[1] === "warn") el("p", s[2], box).className = "warn";
+		else { var u = el(s[1], "", box); s[2].forEach(function (x) { el("li", x, u); }); }
+	});
+	var li = [].filter.call(box.querySelectorAll("li"), function (x) { return x.textContent.indexOf("EdgeCompanion.exe") >= 0; })[0], cut = li.textContent.split("EdgeCompanion.exe"), a = document.createElement("a");
+	a.href = "https://github.com/MILOMAKE/Edge-widgets/releases/latest/download/EdgeCompanion.exe"; a.textContent = "EdgeCompanion.exe"; li.textContent = cut[0]; li.appendChild(a); li.appendChild(document.createTextNode(cut[1]));
+	el("footer", d.foot, box);
+	el("footer", "© 2026 MILOMAKE", box);
+}
+function pick() { var h = location.hash.slice(1), n = (navigator.language || "").slice(0, 2); show(T[h] ? h : T[n] ? n : "fr"); scrollTo(0, 0); }
+window.onhashchange = pick; pick();
+</script>
+</body>
+</html>
